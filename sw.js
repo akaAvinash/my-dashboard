@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'url-dashboard-shell-v1';
+const CACHE_NAME = 'url-dashboard-shell-v2';
 const SHELL_FILES = [
   './',
   './index.html',

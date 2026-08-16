@@ -35,7 +35,6 @@
 
   <div class="topbar-actions">
     <button id="exportBtn" class="btn" aria-label="Export updated links.json">Export</button>
-    <button id="settingsBtn" class="icon-btn" aria-label="Open settings">&#9881;</button>
   </div>
 </header>
 
@@ -58,7 +57,14 @@
   </div>
 </main>
 
-<footer id="statsFooter" class="stats-footer"></footer>
+<footer class="stats-footer-wrap">
+  <div class="bookmarklet-row">
+    <span>Quick-add bookmarklet:</span>
+    <a id="bookmarkletLink" class="btn btn-ghost btn-small bookmarklet" href="#" onclick="return false;">+ Add to Dashboard</a>
+    <span class="hint">drag to your bookmarks bar</span>
+  </div>
+  <div id="statsFooter" class="stats-footer"></div>
+</footer>
 
 <!-- Link Add/Edit Modal -->
 <div id="linkModal" class="modal-overlay" hidden>
@@ -120,32 +126,6 @@
         </div>
       </div>
     </form>
-  </div>
-</div>
-
-<!-- Settings Modal -->
-<div id="settingsModal" class="modal-overlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
-    <div class="modal-header">
-      <h3 id="settingsModalTitle">Settings</h3>
-      <button class="icon-btn modal-close" data-close="settingsModal" aria-label="Close dialog">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div class="settings-block">
-        <h4>Quick-add bookmarklet</h4>
-        <p class="muted">Drag this button to your bookmarks bar. Click it on any site to add that page to your dashboard.</p>
-        <a id="bookmarkletLink" class="btn btn-ghost bookmarklet" href="#" onclick="return false;">+ Add to Dashboard</a>
-      </div>
-      <div class="settings-block">
-        <h4>Export</h4>
-        <p class="muted">Download the current state as <code>links.json</code>, then replace the file in your repo and commit.</p>
-        <button id="settingsExportBtn" class="btn btn-primary">Export links.json</button>
-      </div>
-      <div class="settings-block">
-        <h4>About</h4>
-        <p class="muted">All edits are cached in your browser (localStorage). Nothing is saved to disk automatically — export and commit to sync across devices via git.</p>
-      </div>
-    </div>
   </div>
 </div>
 

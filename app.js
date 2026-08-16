@@ -717,13 +717,13 @@ function showModal(id) {
 
 function closeModal(id) {
   $(id).hidden = true;
-  const anyOpen = ['linkModal', 'categoryModal', 'settingsModal'].some(m => !$(m).hidden);
+  const anyOpen = ['linkModal', 'categoryModal'].some(m => !$(m).hidden);
   if (!anyOpen) document.removeEventListener('keydown', onModalKeydown, true);
 }
 
 function onModalKeydown(e) {
   if (e.key === 'Escape') {
-    const openId = ['linkModal', 'categoryModal', 'settingsModal'].find(m => !$(m).hidden);
+    const openId = ['linkModal', 'categoryModal'].find(m => !$(m).hidden);
     if (openId) {
       e.stopPropagation();
       closeModal(openId);
@@ -817,8 +817,6 @@ function wireEvents() {
   $('exportBtn').addEventListener('click', exportLinksJson);
   $('bannerExportBtn').addEventListener('click', exportLinksJson);
   $('bannerDismissBtn').addEventListener('click', () => setBannerVisible(false));
-  $('settingsBtn').addEventListener('click', () => showModal('settingsModal'));
-  $('settingsExportBtn').addEventListener('click', exportLinksJson);
 
   $('linkForm').addEventListener('submit', handleLinkFormSubmit);
   $('categoryForm').addEventListener('submit', handleCategoryFormSubmit);
@@ -858,13 +856,25 @@ function wireEvents() {
   });
 }
 
+function closeAllModals() {
+  ['linkModal', 'categoryModal'].forEach(id => { $(id).hidden = true; });
+  document.removeEventListener('keydown', onModalKeydown, true);
+}
+
 async function init() {
+  closeAllModals();
   wireEvents();
   setupBookmarklet();
   await loadInitialState();
   render();
   handleIncomingBookmarkletParams();
   registerServiceWorker();
+
+  // Guard against stale UI (e.g. an open modal) resurfacing when the page
+  // is restored from the browser's back/forward cache instead of reloaded.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) closeAllModals();
+  });
 }
 
 document.addEventListener('DOMContentLoaded', init);
