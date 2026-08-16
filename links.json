@@ -1,0 +1,10 @@
+{"categories": [
+{"id": "streaming", "name": "Streaming", "icon": "🎵", "links": [
+{"name": "YouTube", "url": "https://youtube.com", "note": "", "pinned": false},
+{"name": "YouTube Music", "url": "https://music.youtube.com", "note": "", "pinned": false}
+]},
+{"id": "jobs", "name": "Jobs", "icon": "💼", "links": [
+{"name": "LinkedIn", "url": "https://linkedin.com", "note": "", "pinned": false},
+{"name": "Naukri", "url": "https://naukri.com", "note": "", "pinned": false}
+]}
+]}
